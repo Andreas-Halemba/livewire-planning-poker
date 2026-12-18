@@ -10,7 +10,7 @@ it('exposes a version string via config', function () {
     $version = config('app.version');
 
     expect($version)->toBeString()->not->toBeEmpty();
-    expect($version)->toMatch('/^(\d+\.\d+\.\d+|dev.*)$/');
+    expect($version)->toBe(env('APP_VERSION', 'dev'));
 });
 
 it('renders the version meta tag and footer on the guest layout', function () {

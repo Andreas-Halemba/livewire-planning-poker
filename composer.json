@@ -3,7 +3,6 @@
     "description": "The Laravel Framework.",
     "license": "MIT",
     "type": "project",
-    "version": "3.2.0",
     "keywords": [
         "framework",
         "laravel"
