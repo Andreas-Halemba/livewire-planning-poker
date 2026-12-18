@@ -126,6 +126,9 @@
 
     COPY .docker/entrypoint.sh /usr/local/bin/entrypoint.sh
     RUN chmod +x /usr/local/bin/entrypoint.sh
+    ARG APP_VERSION=dev
+    ENV APP_VERSION=${APP_VERSION}
+
     USER www-data
 
     EXPOSE 9000

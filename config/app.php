@@ -1,7 +1,5 @@
 <?php
 
-use Composer\InstalledVersions;
-
 return [
 
     /*
@@ -22,12 +20,11 @@ return [
     | Application Version
     |--------------------------------------------------------------------------
     |
-    | Sourced from composer.json via Composer's runtime InstalledVersions API
-    | so the same string appears in the footer, meta tag, logs, and APM.
+    | Set by the Docker build from the release tag or branch and commit.
     |
     */
 
-    'version' => InstalledVersions::getRootPackage()['pretty_version'] ?? 'dev',
+    'version' => env('APP_VERSION', 'dev'),
 
     /*
     |--------------------------------------------------------------------------

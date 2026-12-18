@@ -67,6 +67,17 @@ jobs:
                       type=semver,pattern={{version}}
                       type=semver,pattern={{major}}.{{minor}}
 
+            - name: Resolve application version
+              id: app-version
+              shell: bash
+              run: |
+                  if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+                      version="${GITHUB_REF_NAME#v}"
+                  else
+                      version="${GITHUB_REF_NAME}-${GITHUB_SHA:0:7}"
+                  fi
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+
             - name: Build & push app image (PHP-FPM)
               uses: docker/build-push-action@v7
               with:
@@ -77,6 +88,7 @@ jobs:
                   tags: ${{ steps.meta-app.outputs.tags }}
                   labels: ${{ steps.meta-app.outputs.labels }}
                   build-args: |
+                      APP_VERSION=${{ steps.app-version.outputs.version }}
                       VITE_REVERB_APP_KEY=${{ secrets.VITE_REVERB_APP_KEY }}
                       VITE_REVERB_HOST=${{ secrets.VITE_REVERB_HOST }}
                       VITE_REVERB_PORT=${{ secrets.VITE_REVERB_PORT }}
